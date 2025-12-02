@@ -1,22 +1,19 @@
 @import 'tailwindcss';
 @import './styles/animations.css';
 
+/* Base Styles */
 body {
     background-color: #000000;
     color: #ffffff;
     font-family: 'JetBrains Mono', monospace;
     overflow-x: hidden;
-    cursor: default;
 }
 
-/* --- PREMIUM TEXTURE OVERLAY --- */
+/* Texture Overlay */
 body::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-image: url("https://grainy-gradients.vercel.app/noise.svg");
     opacity: 0.07;
     filter: contrast(150%) brightness(100%);
@@ -24,14 +21,11 @@ body::before {
     pointer-events: none;
 }
 
-/* --- PREMIUM GRADIENT BACKGROUND LAYER --- */
+/* Gradient Background */
 body::after {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background:
         radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
@@ -56,14 +50,6 @@ body::after {
     }
 }
 
-.font-serif-custom {
-    font-family: 'Playfair Display', serif;
-}
-
-.font-display-custom {
-    font-family: 'Outfit', sans-serif;
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
@@ -78,16 +64,13 @@ body::after {
     border-radius: 4px;
 }
 
+/* 3D Utilities */
 .perspective-1000 {
     perspective: 1000px;
 }
 
 .preserve-3d {
     transform-style: preserve-3d;
-}
-
-.will-change-transform {
-    will-change: transform, opacity;
 }
 
 /* 3D Rotation Utilities */
@@ -107,12 +90,11 @@ body::after {
     transform: rotateY(25deg);
 }
 
-.translate-z-\[-50px\] {
+.translate-z-\\[-50px\\] {
     transform: translateZ(-50px);
 }
 
-
-/* Bento Grid Pattern */
+/* Bento Grid Patterns */
 .bento-grid {
     background-image:
         linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
@@ -127,7 +109,7 @@ body::after {
     background-size: 40px 40px;
 }
 
-/* Premium Glass Effects - Enhanced */
+/* Glass Effects */
 .glass-card {
     background: rgba(255, 255, 255, 0.04);
     backdrop-filter: blur(24px);
@@ -140,7 +122,7 @@ body::after {
     border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Glow Effects - Enhanced Intensity */
+/* Glow Effects */
 .glow-blue {
     box-shadow: 0 0 80px rgba(59, 130, 246, 0.3), 0 0 140px rgba(59, 130, 246, 0.2);
 }
@@ -165,7 +147,7 @@ body::after {
     box-shadow: 0 0 80px rgba(234, 179, 8, 0.4), 0 0 140px rgba(234, 179, 8, 0.3);
 }
 
-/* Animated Gradient Border */
+/* Animated Border */
 .animated-border {
     position: relative;
     border: 1px solid transparent;
@@ -200,6 +182,7 @@ body::after {
     }
 }
 
+/* Phone Frame */
 .phone-frame {
     border: 8px solid #2a2a2a;
     border-radius: 40px;
@@ -232,4 +215,21 @@ body::after {
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
     z-index: 20;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    body::after {
+        animation: none !important;
+    }
 }
